@@ -19,9 +19,16 @@ public class IndexModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string? Busqueda { get; set; }
 
+    public int TotalProductos { get; set; }
+
+    public decimal ValorInventario { get; set; }
+
     public void OnGet()
     {
         Productos = _servicio.ObtenerTodos();
+
+        TotalProductos = Productos.Count;
+        ValorInventario = Productos.Sum(p => p.Precio * p.Cantidad);
 
         if (!string.IsNullOrWhiteSpace(Busqueda))
         {

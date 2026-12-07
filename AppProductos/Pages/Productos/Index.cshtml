@@ -8,6 +8,12 @@
 
 <a id="btnNuevo" asp-page="Create" class="btn btn-success mb-3">Nuevo producto</a>
 
+<form method="get" class="d-flex gap-2 mb-3">
+    <input id="txtBusqueda" asp-for="Busqueda" class="form-control" placeholder="Buscar por nombre" />
+    <button id="btnBuscar" type="submit" class="btn btn-secondary">Buscar</button>
+    <a id="btnLimpiar" asp-page="Index" class="btn btn-outline-secondary">Limpiar</a>
+</form>
+
 <table class="table" id="tablaProductos">
     <thead>
         <tr>

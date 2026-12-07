@@ -1,5 +1,6 @@
 using AppProductos.Models;
 using AppProductos.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace AppProductos.Pages.Productos;
@@ -15,8 +16,18 @@ public class IndexModel : PageModel
 
     public List<Producto> Productos { get; set; } = new();
 
+    [BindProperty(SupportsGet = true)]
+    public string? Busqueda { get; set; }
+
     public void OnGet()
     {
         Productos = _servicio.ObtenerTodos();
+
+        if (!string.IsNullOrWhiteSpace(Busqueda))
+        {
+            Productos = Productos
+                .Where(p => p.Nombre.Contains(Busqueda.Trim(), StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
     }
 }

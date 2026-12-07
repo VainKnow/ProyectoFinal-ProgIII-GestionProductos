@@ -32,7 +32,13 @@
                 <td>@p.Id</td>
                 <td>@p.Nombre</td>
                 <td>@p.Precio</td>
-                <td>@p.Cantidad</td>
+                <td id="cantidad-@p.Id" class="@(p.Cantidad <= 5 ? "text-danger fw-bold" : "")">
+                    @p.Cantidad
+                    @if (p.Cantidad <= 5)
+                    {
+                        <span id="alerta-@p.Id" class="badge bg-danger ms-1">Stock bajo</span>
+                    }
+                </td>
                 <td>@p.Categoria</td>
                 <td>
 

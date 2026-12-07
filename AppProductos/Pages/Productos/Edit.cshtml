@@ -23,6 +23,15 @@
         <input id="Cantidad" name="Producto.Cantidad" value="@Model.Producto.Cantidad" type="number" class="form-control" />
         <span id="errorCantidad" asp-validation-for="Producto.Cantidad" class="text-danger"></span>
     </div>
+        <div class="mb-3">
+        <label for="Categoria">Categoría</label>
+        <select id="Categoria" name="Producto.Categoria" class="form-select">
+            @foreach (var c in new[] { "General", "Electrónica", "Hogar", "Ropa", "Alimentos" })
+            {
+                <option value="@c" selected="@(Model.Producto.Categoria == c)">@c</option>
+            }
+        </select>
+    </div>
     <button id="btnGuardar" type="submit" class="btn btn-primary">Guardar</button>
     <a id="btnCancelar" asp-page="Index" class="btn btn-secondary">Cancelar</a>
 </form>

@@ -21,6 +21,7 @@
             <th>Nombre</th>
             <th>Precio</th>
             <th>Cantidad</th>
+            <th>Categoría</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -32,7 +33,9 @@
                 <td>@p.Nombre</td>
                 <td>@p.Precio</td>
                 <td>@p.Cantidad</td>
+                <td>@p.Categoria</td>
                 <td>
+
                     <a id="editar-@p.Id" asp-page="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-primary">Editar</a>
                     <a id="eliminar-@p.Id" asp-page="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger">Eliminar</a>
                 </td>

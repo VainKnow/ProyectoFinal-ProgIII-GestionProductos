@@ -15,4 +15,8 @@ public class Producto
 
     [Range(0, 10000, ErrorMessage = "La cantidad debe estar entre 0 y 10,000")]
     public int Cantidad { get; set; }
+
+    [StringLength(30, ErrorMessage = "La categoría no puede pasar de 30 caracteres")]
+    
+    public string Categoria { get; set; } = "General";
 }

@@ -27,6 +27,12 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
                         </li>
                     </ul>
+                                        @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form method="post" asp-page="/Logout" class="d-flex">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+                        </form>
+                    }
                 </div>
             </div>
         </nav>

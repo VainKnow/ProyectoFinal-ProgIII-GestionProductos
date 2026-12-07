@@ -1,0 +1,9 @@
+@page
+@using Microsoft.AspNetCore.Authentication
+@functions {
+    public async Task<IActionResult> OnPostAsync()
+    {
+        await HttpContext.SignOutAsync("Cookies");
+        return RedirectToPage("/Login");
+    }
+}

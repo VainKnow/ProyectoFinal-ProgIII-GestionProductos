@@ -14,6 +14,11 @@
     <a id="btnLimpiar" asp-page="Index" class="btn btn-outline-secondary">Limpiar</a>
 </form>
 
+<div class="mb-3">
+    <span class="me-4">Total de productos: <strong id="totalProductos">@Model.TotalProductos</strong></span>
+    <span>Valor del inventario: <strong id="valorInventario">@Model.ValorInventario.ToString("N2")</strong></span>
+</div>
+
 <table class="table" id="tablaProductos">
     <thead>
         <tr>

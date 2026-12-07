@@ -24,6 +24,7 @@ public class ProductoService
         existente.Nombre = producto.Nombre;
         existente.Precio = producto.Precio;
         existente.Cantidad = producto.Cantidad;
+        existente.Categoria = producto.Categoria;
     }
 
     public void Eliminar(int id)

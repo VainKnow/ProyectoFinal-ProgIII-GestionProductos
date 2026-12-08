@@ -8,14 +8,13 @@ public class ListaProductosTests : PruebaBase
     private static string NombreUnico() =>
         "Monitor" + Guid.NewGuid().ToString("N").Substring(0, 8);
 
-    // Camino feliz
 
     [Test]
     public void HU03_CaminoFeliz_TablaMuestraLosDatosDelProducto()
     {
         IniciarSesion("admin", "Admin123");
         var nombre = NombreUnico();
-        CrearProductoPorFormulario(nombre, "120.75", "4");
+        CrearProductoPorFormulario(nombre, "120.75", "10");
 
         var tabla = driver.FindElement(By.Id("tablaProductos"));
         Assert.That(tabla.Text, Does.Contain("Id"));
@@ -30,10 +29,9 @@ public class ListaProductosTests : PruebaBase
         Assert.That(int.Parse(celdas[0].Text), Is.GreaterThan(0));
         Assert.That(celdas[1].Text, Is.EqualTo(nombre));
         Assert.That(celdas[2].Text, Is.EqualTo("120.75"));
-        Assert.That(celdas[3].Text, Is.EqualTo("4"));
+        Assert.That(celdas[3].Text, Is.EqualTo("10"));
     }
 
-    // Prueba negativa 
 
     [Test]
     public void HU03_Negativa_SinSesionRedirigeAlLogin()
@@ -43,7 +41,6 @@ public class ListaProductosTests : PruebaBase
         Assert.That(driver.Url, Does.Contain("/Login"));
     }
 
-    // Pruebas de límites 
 
     [Test]
     public void HU03_Limites_ListaVaciaSeMuestraSinFilas()

@@ -23,15 +23,16 @@ public class ReporteGlobal
             File.Delete(archivo);
         }
 
-        var spark = new ExtentSparkReporter(Path.Combine(CarpetaReportes, "ReporteTarea4.html"));
-        spark.Config.DocumentTitle = "Tarea 4 - Pruebas Automatizadas con Selenium";
-        spark.Config.ReportName = "Reporte de ejecución - AppProductos";
+        var spark = new ExtentSparkReporter(Path.Combine(CarpetaReportes, "ReporteProyectoFinal.html"));
+        spark.Config.DocumentTitle = "Proyecto Final - Programación III";
+        spark.Config.ReportName = "Reporte de ejecución - AppProductos (Primer Release)";
 
         Extent = new ExtentReports();
         Extent.AttachReporter(spark);
         Extent.AddSystemInfo("Lenguaje", "C# (.NET)");
         Extent.AddSystemInfo("Librería", "Selenium WebDriver + NUnit");
         Extent.AddSystemInfo("Navegador", "Google Chrome");
+        Extent.AddSystemInfo("Proyecto", "Proyecto Final - Programación III");
     }
 
     [OneTimeTearDown]
